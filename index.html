@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lianhao Zhou</title>
+<meta name="description" content="Lianhao Zhou, Ph.D. student in Computer Science & Engineering at Texas A&M University. Research on LLM agents, multi-agent systems, and AI for scientific discovery.">
+<meta name="author" content="Lianhao Zhou">
+<meta property="og:title" content="Lianhao Zhou">
+<meta property="og:description" content="Ph.D. student at Texas A&M University working on LLM agents, multi-agent systems, and AI for science.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231d4e89'/><text x='50%' y='54%' text-anchor='middle' dominant-baseline='middle' font-family='Georgia,serif' font-size='30' fill='white'>LZ</text></svg>">
+<style>
+  :root{
+    --bg:#ffffff; --fg:#111827; --muted:#5b6472; --line:#e5e7eb;
+    --accent:#1d4e89; --accent-soft:#eaf1fa; --card:#f8fafc;
+    --serif: "Charter","Bitstream Charter","Iowan Old Style","Georgia",serif;
+    --sans: ui-sans-serif,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f141b; --fg:#e6e9ee; --muted:#9aa4b2; --line:#253041;
+           --accent:#7fb0e8; --accent-soft:#16263a; --card:#141b24; }
+    .avatar-fallback{color:#0f141b !important}
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);
+       font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);
+      backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
+  nav .in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
+  nav .brand{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--fg);margin-right:auto;white-space:nowrap}
+  nav a.l{color:var(--muted);font-size:14.5px}
+  nav a.l:hover{color:var(--accent);text-decoration:none}
+
+  .wrap{max-width:1080px;margin:0 auto;padding:40px 24px 64px;
+        display:grid;grid-template-columns:260px 1fr;gap:56px}
+
+  /* sidebar */
+  aside{position:sticky;top:84px;align-self:start;text-align:left}
+  .avatar{width:180px;height:180px;border-radius:50%;object-fit:cover;display:block;
+          border:1px solid var(--line);background:var(--accent-soft)}
+  .avatar-fallback{width:180px;height:180px;border-radius:50%;display:none;align-items:center;justify-content:center;
+          background:var(--accent);color:#fff;font-family:var(--serif);font-size:64px;letter-spacing:1px}
+  aside h1{font-family:var(--serif);font-size:30px;line-height:1.2;margin:20px 0 4px}
+  aside .role{color:var(--muted);font-size:15px;margin:0 0 16px}
+  .links{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+  .links a{display:inline-flex;align-items:center;gap:10px;color:var(--fg);font-size:15px}
+  .links a:hover{color:var(--accent);text-decoration:none}
+  .links svg{width:18px;height:18px;fill:currentColor;flex:none;color:var(--muted)}
+  .links a:hover svg{color:var(--accent)}
+
+  main section{margin-bottom:48px;scroll-margin-top:80px}
+  h2{font-family:var(--serif);font-size:24px;margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+  p{margin:0 0 14px}
+  .interests{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .chip{background:var(--accent-soft);color:var(--accent);border-radius:999px;padding:3px 12px;font-size:13.5px}
+
+  /* news */
+  .news{list-style:none;padding:0;margin:0}
+  .news li{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .news li:last-child{border-bottom:none}
+  .news .d{color:var(--muted);font-variant-numeric:tabular-nums;font-size:14.5px}
+
+  /* publications */
+  .pubgroup{font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
+  .pub{display:grid;grid-template-columns:118px 1fr;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .pub:last-child{border-bottom:none}
+  .venue{align-self:start;text-align:center;font-size:12.5px;font-weight:700;color:var(--accent);
+         background:var(--accent-soft);border-radius:6px;padding:5px 6px;line-height:1.3}
+  .pub .t{font-weight:600;font-size:16.5px;line-height:1.4;margin-bottom:3px}
+  .pub .a{font-size:14.5px;color:var(--muted)}
+  .pub .a b{color:var(--fg)}
+  .pub .v{font-size:14.5px;font-style:italic;color:var(--muted)}
+  .pub .btns{margin-top:6px;display:flex;gap:8px;flex-wrap:wrap}
+  .btn{font-size:12.5px;border:1px solid var(--line);border-radius:6px;padding:2px 9px;color:var(--fg)}
+  .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .hl{font-size:14px;margin-top:6px}
+  .note{font-size:13.5px;color:var(--muted);margin-top:-6px}
+
+  /* projects */
+  .proj{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+  .proj .h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:600}
+  .proj .h span{color:var(--muted);font-weight:400;font-size:14px}
+  .proj p{margin:6px 0 0;font-size:15px}
+
+  .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:6px 0}
+  .row .r{color:var(--muted);font-size:14.5px;white-space:nowrap;margin-left:auto}
+  .sub{color:var(--muted);font-size:14.5px;margin-top:-4px}
+
+  footer{max-width:1080px;margin:0 auto;padding:24px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;gap:28px;padding-top:28px}
+    aside{position:static;text-align:center}
+    .avatar,.avatar-fallback{width:136px;height:136px;margin:0 auto}
+    .avatar-fallback{font-size:48px}
+    .links{justify-content:center;grid-auto-flow:column;grid-auto-columns:max-content;gap:18px}
+    .links a span{display:none}
+    .links svg{width:22px;height:22px}
+    nav a.l.opt{display:none}
+    nav .in{gap:16px}
+    nav .brand{display:none}
+    .pub{grid-template-columns:1fr;gap:8px}
+    .venue{justify-self:start}
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="in">
+  <a class="brand" href="#">Lianhao Zhou</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#news">News</a>
+  <a class="l" href="#publications">Publications</a>
+  <a class="l opt" href="#research">Research</a>
+  <a class="l" href="assets/Lianhao_Zhou_CV.pdf">CV</a>
+</div></nav>
+
+<div class="wrap">
+
+  <aside>
+    <!-- Put your photo at assets/profile.jpg; the initials show until then. -->
+    <img class="avatar" src="assets/profile.jpg" alt="Lianhao Zhou"
+         onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    <div class="avatar-fallback" aria-hidden="true">LZ</div>
+    <h1>Lianhao Zhou</h1>
+    <p class="role">Ph.D. Student, Computer Science &amp; Engineering<br>Texas A&amp;M University</p>
+    <ul class="links">
+      <li><a href="mailto:leozhou@tamu.edu" title="Email">
+        <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4 7.3V17h16V7.3l-8 4.9zM5.3 7 12 11.1 18.7 7H5.3z"/></svg>
+        <span>leozhou@tamu.edu</span></a></li>
+      <li><a href="https://scholar.google.com/citations?user=Xpbl0msAAAAJ&amp;hl=en" title="Google Scholar">
+        <svg viewBox="0 0 24 24"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6.8 9.6V16c0 1.9 3 4 6.8 4s6.8-2.1 6.8-4v-3.4L12 16.3l-6.8-3.7z"/></svg>
+        <span>Google Scholar</span></a></li>
+      <li><a href="https://www.linkedin.com/in/lianhao-zhou-436465287/en" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4v11H3v-11zm6.5 0h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.65 4.78 6.1v5.3h-4v-4.7c0-1.12-.02-2.56-1.56-2.56-1.56 0-1.8 1.22-1.8 2.48v4.78h-4v-11z"/></svg>
+        <span>LinkedIn</span></a></li>
+      <li><a href="assets/Lianhao_Zhou_CV.pdf" title="CV">
+        <svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm7 1.5V9h5.5L13 3.5zM8 13h8v1.6H8V13zm0 3.4h8V18H8v-1.6z"/></svg>
+        <span>CV (PDF)</span></a></li>
+    </ul>
+  </aside>
+
+  <main>
+
+    <section id="about">
+      <h2>About</h2>
+      <p>I am a Ph.D. student in Computer Science and Engineering at <a href="https://www.tamu.edu/">Texas A&amp;M University</a>,
+         advised by <a href="https://people.tamu.edu/~sji/">Prof. Shuiwang Ji</a> in the DIVE Lab.
+         Before that, I received my M.S. and B.S. in Electronic Engineering from Tsinghua University.</p>
+      <p>My research focuses on <b>LLM agents</b> and <b>multi-agent systems</b>, and on using them to accelerate
+         <b>scientific discovery</b>. I am broadly interested in building reliable AI systems that reason, use tools,
+         and learn from feedback.</p>
+      <div class="interests">
+        <span class="chip">LLM agents</span><span class="chip">Multi-agent systems</span>
+        <span class="chip">AI for science</span><span class="chip">World models</span>
+      </div>
+    </section>
+
+    <section id="news">
+      <h2>News</h2>
+      <ul class="news">
+        <li><span class="d">2026</span><span><b>When Do Multi-Agent Systems Help? An Information Bottleneck Perspective</b> accepted to <b>NeurIPS 2026</b>.</span></li>
+        <li><span class="d">2026</span><span><b>MAPPS</b> (materials discovery agents) accepted to <b>TMLR</b>.</span></li>
+        <li><span class="d">2026</span><span><b>EvoAntigen</b> accepted to the NeurIPS 2026 Workshop on Agentic AI for Biological Discovery.</span></li>
+        <li><span class="d">2026</span><span>Teaching Assistant for CSCE 421 Machine Learning at Texas A&amp;M (Fall 2026).</span></li>
+        <li><span class="d">2024</span><span>Joined Texas A&amp;M University as a Ph.D. student in the DIVE Lab.</span></li>
+        <li><span class="d">2021</span><span>Won <b>1st place</b> in the 2nd APTOS Big Data Competition.</span></li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications</h2>
+      <p class="note">* equal contribution</p>
+
+      <div class="pubgroup">LLM Agents &amp; Multi-Agent Systems</div>
+
+      <div class="pub">
+        <div class="venue">NeurIPS 2026</div>
+        <div>
+          <div class="t">When Do Multi-Agent Systems Help? An Information Bottleneck Perspective</div>
+          <div class="a">Wendi Yu*, <b>Lianhao Zhou*</b>, Xiangjue Dong, Sai Sudarshan Barath, Declan Staunton, Byung-Jun Yoon, Xiaoning Qian, James Caverlee, Shuiwang Ji</div>
+          <div class="v">Neural Information Processing Systems (NeurIPS), 2026</div>
+          <div class="btns"><a class="btn" href="https://arxiv.org/abs/2607.16133">arXiv</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="venue">TMLR 2026</div>
+        <div>
+          <div class="t">Toward Greater Autonomy in Materials Discovery Agents: Unifying Planning, Physics, and Scientists</div>
+          <div class="a"><b>Lianhao Zhou*</b>, Hongyi Ling*, Keqiang Yan*, Kaiji Zhao, Xiaoning Qian, Raymundo Arróyave, Xiaofeng Qian, Shuiwang Ji</div>
+          <div class="v">Transactions on Machine Learning Research (TMLR), 2026</div>
+          <div class="btns"><a class="btn" href="https://openreview.net/forum?id=Cwq1U8tbWW">OpenReview</a><a class="btn" href="https://arxiv.org/abs/2506.05616">arXiv</a></div>
+          <div class="hl">MAPPS: an LLM agent that plans workflows, writes and runs code, calls physics tools, and takes scientist feedback; 5× higher stability/uniqueness/novelty rate on MP-20.</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="venue">NeurIPS 2026 Workshop</div>
+        <div>
+          <div class="t">EvoAntigen: An Evolving Agent for Antigen Design</div>
+          <div class="a"><b>Lianhao Zhou</b> et al.</div>
+          <div class="v">NeurIPS Workshop on Agentic AI for Biological Discovery (AgenticLS), 2026</div>
+          <div class="btns"><a class="btn" href="https://openreview.net/forum?id=gvL7B9UVPF">OpenReview</a></div>
+          <div class="hl">Outperforms ESM-2 on 24 of 30 deep mutational scanning tasks.</div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="venue">arXiv 2025</div>
+        <div>
+          <div class="t">Autonomous Agents for Scientific Discovery: Orchestrating Scientists, Language, Code, and Physics</div>
+          <div class="a"><b>Lianhao Zhou</b>, Hongyi Ling, Cong Fu, Yepeng Huang, Michael Sun, Wendi Yu, et al.</div>
+          <div class="v">arXiv preprint, 2025; revised 2026</div>
+          <div class="btns"><a class="btn" href="https://arxiv.org/abs/2510.09901">arXiv</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="venue">Manuscript 2026</div>
+        <div>
+          <div class="t">Multi-Agent Asymmetric Memory Evolution for Algorithm Design</div>
+          <div class="a"><b>Lianhao Zhou</b>, Wendi Yu, Brady Nguyen, Declan Staunton, Sai Sudarshan Barath, Shuiwang Ji</div>
+          <div class="v">Manuscript, 2026</div>
+          <div class="btns"><a class="btn" href="https://drive.google.com/file/d/1osKlCzfmgqtp0DPIq6BZJ-D0c_h8c_lJ/view?usp=drivesdk">PDF</a></div>
+        </div>
+      </div>
+
+      <div class="pubgroup">Medical AI</div>
+
+      <div class="pub">
+        <div class="venue">MedIA 2026</div>
+        <div>
+          <div class="t">Predicting Diabetic Macular Edema Treatment Responses Using OCT: Dataset and Methods of APTOS Competition</div>
+          <div class="a">Weiyi Zhang, Peranut Chotcomwongse, Yinwen Li, Pusheng Xu, Ruijie Yao, <b>Lianhao Zhou</b>, et al.</div>
+          <div class="v">Medical Image Analysis, 109, 103942, 2026</div>
+          <div class="btns"><a class="btn" href="https://doi.org/10.1016/j.media.2026.103942">Paper</a><a class="btn" href="https://pubmed.ncbi.nlm.nih.gov/41564632/">PubMed</a></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <div class="venue">Front. Endocrinol. 2025</div>
+        <div>
+          <div class="t">Predict and Prevent Microvascular Complications of Type 2 Diabetes: A Cross-Sectional and Longitudinal Study in Chinese Communities</div>
+          <div class="a">Zhaoxiang Liu*, <b>Lianhao Zhou*</b>, Wenhui Zhao, Lixia Jin, Jinping Zhang, Yajing Zhang, et al.</div>
+          <div class="v">Frontiers in Endocrinology, 16, 1541663, 2025</div>
+          <div class="btns"><a class="btn" href="https://doi.org/10.3389/fendo.2025.1541663">Paper</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research">
+      <h2>Ongoing Research</h2>
+      <div class="proj">
+        <div class="h">Long-Horizon Physical World Models <span>Ongoing</span></div>
+        <p>Latent-space dynamics for long-horizon fluid forecasting on unseen geometries, comparing joint-embedding predictive
+           architectures, U-Nets, and neural operators, with physics-aware evaluation of rollout stability.</p>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h2>Honors &amp; Awards</h2>
+      <div class="row"><span><b>1st Place</b>, 2nd APTOS Big Data Competition (Asia-Pacific Tele-Ophthalmology Society)</span><span class="r">2021</span></div>
+      <div class="sub">Predicting DME patients' response to anti-VEGF treatment from OCT images.</div>
+    </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <div class="row"><span><b>Teaching Assistant</b>, CSCE 421 Machine Learning, Texas A&amp;M University (~90 students)</span><span class="r">Fall 2026</span></div>
+    </section>
+
+    <section id="education">
+      <h2>Education</h2>
+      <div class="row"><span><b>Texas A&amp;M University</b>, Ph.D. in Computer Science and Engineering</span><span class="r">2024 – present</span></div>
+      <div class="row"><span><b>Tsinghua University</b>, M.S. in Electronic Engineering</span><span class="r">2021 – 2024</span></div>
+      <div class="row"><span><b>Tsinghua University</b>, B.S. in Electronic Engineering</span><span class="r">2017 – 2021</span></div>
+    </section>
+
+  </main>
+</div>
+
+<footer>© <span id="y">2026</span> Lianhao Zhou · Last updated December 2026</footer>
+<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
+</body>
+</html>
